@@ -34,7 +34,7 @@ export function SectionHeading({ label, labelColor, labelTilt = -2, title, child
     <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div>
         <span
-          className="inline-block px-4 py-1 font-display text-[15px] font-semibold text-ink"
+          className="inline-block px-4 py-1 font-display text-[15px] font-semibold text-on-sticker"
           style={{ background: labelColor, transform: `rotate(${labelTilt}deg)` }}
         >
           {label}

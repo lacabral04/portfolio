@@ -88,6 +88,12 @@ export const Sun = (p) => (
   </svg>
 );
 
+export const Moon = (p) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="#BFE0FF" />
+  </svg>
+);
+
 export const DoodleArrow = (p) => (
   <svg width="90" height="60" viewBox="0 0 90 60" {...base} strokeWidth={2.4} {...p}>
     <path d="M80 4C66 18 46 26 22 38" />

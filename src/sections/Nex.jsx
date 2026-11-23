@@ -37,10 +37,10 @@ function BusShape() {
 function RouteDoodle() {
   const reduce = useReducedMotion();
   return (
-    <svg viewBox="0 0 320 132" className="block h-auto w-full" role="img" aria-label="Field-tested route from Alfonso, Cavite to PITX">
-      <path id="nex-route" className="march" d={ROUTE} fill="none" stroke="#1F3A5F" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="26" cy="74" r="7" fill="#FF9E8F" stroke="#1F3A5F" strokeWidth="2" />
-      <circle cx="294" cy="66" r="7" fill="#9FD3FF" stroke="#1F3A5F" strokeWidth="2" />
+    <svg viewBox="0 0 320 132" className="block h-auto w-full text-ink" role="img" aria-label="Field-tested route from Alfonso, Cavite to PITX">
+      <path id="nex-route" className="march" d={ROUTE} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="26" cy="74" r="7" fill="#FF9E8F" stroke="currentColor" strokeWidth="2" />
+      <circle cx="294" cy="66" r="7" fill="#9FD3FF" stroke="currentColor" strokeWidth="2" />
       <text x="14" y="104" className="fill-ink font-display text-[15px] font-semibold">Alfonso</text>
       <text x="306" y="96" textAnchor="end" className="fill-ink font-display text-[15px] font-semibold">PITX</text>
       {reduce ? (
@@ -73,7 +73,7 @@ export default function Nex() {
         <Tape color="#FF9E8F" style={{ top: -12, right: 60, transform: "rotate(5deg)" }} />
 
         <div className="flex min-w-0 flex-[1_1_260px] flex-col items-center gap-3">
-          <Sticker rotate={-3} delay={0.1} className="w-[250px] rounded-[38px] bg-ink p-2.5 shadow-[0_26px_40px_-20px_rgb(31_58_95/0.7)]">
+          <Sticker rotate={-3} delay={0.1} className="w-[250px] rounded-[38px] bg-on-sticker p-2.5 ring-1 ring-white/10 shadow-[0_26px_40px_-20px_rgb(31_58_95/0.7)]">
             <DemoVideo
               src={nex.appVideo.src}
               poster={nex.appVideo.poster}
@@ -87,7 +87,7 @@ export default function Nex() {
         <div className="min-w-0 flex-[1_1_420px]">
           <div className="chips mb-5">
             {nex.badges.map((b, i) => (
-              <span key={b} className={`chip ${i === 0 ? "bg-sun-soft" : "bg-card"}`}>
+              <span key={b} className={`chip ${i === 0 ? "bg-sun-soft" : "bg-sticker-paper"}`}>
                 {b}
               </span>
             ))}
@@ -158,7 +158,7 @@ export default function Nex() {
               loading="lazy"
               className={`block aspect-[3/4] w-full object-cover ${s.tall ? "object-top" : "object-left-top"}`}
             />
-            <figcaption className="mt-2 text-center font-hand text-xl leading-tight text-ink">{s.caption}</figcaption>
+            <figcaption className="mt-2 text-center font-hand text-xl leading-tight text-on-sticker">{s.caption}</figcaption>
           </Sticker>
         ))}
       </div>

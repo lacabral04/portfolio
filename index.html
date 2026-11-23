@@ -9,6 +9,20 @@
       content="Portfolio of Lawrence Anthony Cabral, BSIT student at STI College Tagaytay. Lead developer of NEX, a real-time bus tracking system built with TEN TEN, and learning data and cloud. Looking for an OJT."
     />
     <meta name="theme-color" content="#FBF6EC" />
+    <!-- Apply the saved (or device) theme before anything draws: no white flash. -->
+    <script>
+      (function () {
+        var dark;
+        try {
+          var saved = localStorage.getItem("theme");
+          dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {
+          dark = false;
+        }
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#14213A");
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Link preview when the site is shared (LinkedIn, Messenger, etc.) -->

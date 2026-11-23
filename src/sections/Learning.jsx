@@ -15,7 +15,7 @@ export default function Learning() {
   return (
     <section id="learning" className="pb-24 pt-6">
       <SectionHeading label="Learning log" labelColor="rgb(159 211 255 / 0.85)" labelTilt={2} title="Learning data, one notebook at a time">
-        <Sticker rotate={6} className="stk rounded bg-note px-[18px] py-2 font-hand text-[28px] font-bold text-ink">
+        <Sticker rotate={6} className="stk rounded bg-note px-[18px] py-2 font-hand text-[28px] font-bold text-on-sticker">
           still learning!
         </Sticker>
       </SectionHeading>

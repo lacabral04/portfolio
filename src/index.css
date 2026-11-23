@@ -25,9 +25,47 @@
   --color-sky-ink: #285e96;
   --color-honey-ink: #8a5a00;
 
+  /* Fixed colors for things that are always "stickers" (same in light and dark) */
+  --color-on-sticker: #1f3a5f;
+  --color-sticker-paper: #fffdf7;
+
   --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
   --font-sans: "DM Sans Variable", system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
+}
+
+/* ---------- Paper textures (light) ---------- */
+:root {
+  --dot: #e2d6bf;
+  --rule: #dcebf8;
+  --margin-rule: #f2b8ae;
+  --graph-bg: #f4faff;
+  --graph-line: #dcebf8;
+}
+
+/* ---------- Dark mode: "night desk" ----------
+   Paper turns deep navy and text turns cream. Stickers, tape and polaroids
+   keep their bright colors and white edges so they pop off the desk. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --dot: #26385c;
+  --rule: #2a3d60;
+  --margin-rule: #7a3f4a;
+  --graph-bg: #172742;
+  --graph-line: #22365a;
+
+  --color-paper: #14213a;
+  --color-card: #1c2c4a;
+  --color-ink: #f4ecdc;
+  --color-ink-deep: #ffffff;
+  --color-body: #dcd5c6;
+  --color-muted: #a9b4c6;
+  --color-line: #3a4d70;
+  --color-stamp: #ff8a7a;
+  --color-coral-ink: #ff9a8a;
+  --color-mint-ink: #7fd8be;
+  --color-sky-ink: #8ec5ff;
+  --color-honey-ink: #f2c46b;
 }
 
 /* ---------- Page basics ---------- */
@@ -38,12 +76,13 @@
   body {
     margin: 0;
     background-color: var(--color-paper);
-    background-image: radial-gradient(#e2d6bf 1.2px, transparent 1.4px);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.4px);
     background-size: 22px 22px;
     color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
   section[id] {
     scroll-margin-top: 24px;
@@ -86,7 +125,7 @@
     font-weight: 600;
     font-size: 15px;
     line-height: 1.2;
-    color: var(--color-ink);
+    color: var(--color-on-sticker);
     border: 3px solid #fff;
     box-shadow:
       0 1px 0 rgb(31 58 95 / 0.1),
@@ -147,6 +186,12 @@
   }
   .btn-ink { background: var(--color-ink); color: #fff; }
   .btn-ink:hover { color: #fff; }
+  /* On the dark desk the main button becomes a sunny sticker */
+  html[data-theme="dark"] .btn-ink,
+  html[data-theme="dark"] .btn-ink:hover {
+    background: var(--color-sun);
+    color: var(--color-on-sticker);
+  }
   .btn-paper { background: var(--color-card); color: var(--color-ink); }
 
   .navlink {
@@ -164,14 +209,14 @@
   .lined {
     background-color: var(--color-card);
     background-image:
-      linear-gradient(90deg, transparent 40px, #f2b8ae 40px, #f2b8ae 42px, transparent 42px),
-      repeating-linear-gradient(var(--color-card) 0 27px, #dcebf8 27px 28px);
+      linear-gradient(90deg, transparent 40px, var(--margin-rule) 40px, var(--margin-rule) 42px, transparent 42px),
+      repeating-linear-gradient(var(--color-card) 0 27px, var(--rule) 27px 28px);
   }
   .graph {
-    background-color: #f4faff;
+    background-color: var(--graph-bg);
     background-image:
-      linear-gradient(#dcebf8 1px, transparent 1px),
-      linear-gradient(90deg, #dcebf8 1px, transparent 1px);
+      linear-gradient(var(--graph-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--graph-line) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 

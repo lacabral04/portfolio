@@ -50,8 +50,8 @@ export default function Hero() {
         </div>
 
         <Sticker rotate={-5} delay={0.35} className="stk absolute bottom-1.5 left-0 w-[196px] rounded bg-note px-[18px] py-4">
-          <p className="m-0 font-hand text-2xl font-bold leading-[1.1] text-ink">{profile.status}</p>
-          <p className="mb-0 mt-1.5 text-[13px] text-ink">{profile.graduation}</p>
+          <p className="m-0 font-hand text-2xl font-bold leading-[1.1] text-on-sticker">{profile.status}</p>
+          <p className="mb-0 mt-1.5 text-[13px] text-on-sticker">{profile.graduation}</p>
         </Sticker>
 
         <Sticker

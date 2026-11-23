@@ -1,6 +1,7 @@
 import { profile } from "../data/content";
 import { Download } from "../components/Icons";
 import { Sticker } from "../components/Kit";
+import ThemeToggle from "../components/ThemeToggle";
 
 // [label, link, shorter label for phones]
 const links = [
@@ -20,7 +21,7 @@ export default function Header() {
         rotate={-6}
         lift
         aria-label={`${profile.name}, back to top`}
-        className="stk inline-flex size-[54px] items-center justify-center rounded-2xl bg-sun font-display text-[22px] font-bold text-ink no-underline"
+        className="stk inline-flex size-[54px] items-center justify-center rounded-2xl bg-sun font-display text-[22px] font-bold text-on-sticker no-underline"
       >
         {profile.initials}
       </Sticker>
@@ -38,10 +39,13 @@ export default function Header() {
           </a>
         ))}
       </nav>
-      <a className="btn btn-paper" href={profile.resume} download>
-        <Download />
-        Resume
-      </a>
+      <div className="flex items-center gap-3">
+        <ThemeToggle />
+        <a className="btn btn-paper" href={profile.resume} download>
+          <Download />
+          Resume
+        </a>
+      </div>
     </header>
   );
 }

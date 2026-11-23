@@ -88,7 +88,7 @@ export default function Contact() {
 
         <div
           aria-hidden="true"
-          className="absolute right-[18px] top-[18px] hidden h-[84px] w-[70px] rotate-[8deg] items-center justify-center border-[3px] border-dotted border-stamp bg-note text-ink sm:flex"
+          className="absolute right-[18px] top-[18px] hidden h-[84px] w-[70px] rotate-[8deg] items-center justify-center border-[3px] border-dotted border-stamp bg-note text-on-sticker sm:flex"
         >
           <Sun />
         </div>
