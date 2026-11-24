@@ -38,7 +38,7 @@ export default function Hero() {
             height="340"
             fetchPriority="high"
             className="block size-full rounded-full border-[10px] border-white object-cover shadow-[0_2px_0_rgb(31_58_95/0.1),0_22px_34px_-14px_rgb(31_58_95/0.5)]"
-            style={{ objectPosition: "50% 32%" }}
+            style={{ objectPosition: "50% 30%" }}
           />
           <Tape color="#FF9E8F" style={{ top: 2, left: -18, transform: "rotate(-32deg)" }} />
           <Tape color="#9FD3FF" style={{ bottom: 18, right: -26, transform: "rotate(-28deg)" }} />

@@ -19,7 +19,7 @@ export const profile = {
   githubLabel: "github.com/lacabral04",
   resume: "/Lawrence-Anthony-Cabral-Resume.pdf",
   photo: "/photo.jpg",
-  photoAlt: "Lawrence Anthony Cabral standing at a railing with green mountains and the sea behind him",
+  photoAlt: "Portrait of Lawrence Anthony Cabral in a navy suit and tie against a white background",
 };
 
 export const nex = {
@@ -103,25 +103,46 @@ export const skills = [
   },
 ];
 
-export const certificates = [
+// Certificates: each with an image thumbnail (public/certs/) and a link to verify it.
+// A course or certificate without `image`/`verifyUrl` still shows, just without the picture/link;
+// add them here when you have the file and link.
+export const ibmProgram = {
+  title: "Data Science Professional Certificate",
+  issuer: "IBM · COURSERA",
+  progress: { done: 7, total: 12 },
+  expected: "Expected Jan 2027",
+  courses: [
+    { name: "Data Science Foundations", date: "Oct 2026", image: "/certs/ibm-data-science-foundations.jpg", verifyUrl: "https://coursera.org/verify/O6CTF3VPB9RQ" },
+    { name: "Essential Tools for Data Scientists", date: "Oct 2026", image: "/certs/ibm-essential-tools.jpg", verifyUrl: "https://coursera.org/verify/5H0ZL62MERTW" },
+    { name: "Data Science Methodology", date: "Oct 2026", image: "/certs/ibm-data-science-methodology.jpg", verifyUrl: "https://coursera.org/verify/3IWEWYB2PCE4" },
+    { name: "Python for Data Science & AI", date: "Oct 2026", image: "/certs/ibm-python-data-science-ai.jpg", verifyUrl: "https://coursera.org/verify/14K4Z47UWWFD" },
+    { name: "Databases and SQL for Data Science", date: "Oct 2026", image: "/certs/ibm-databases-sql.jpg", verifyUrl: "https://coursera.org/verify/Z15XG1HMU9X9" },
+    { name: "Python Project for Data Science", date: "Nov 2026", image: "/certs/ibm-python-project.jpg", verifyUrl: "https://coursera.org/verify/N50IX4WTIYS4" },
+    { name: "Data Analysis with Python", date: "Nov 2026", image: "/certs/ibm-data-analysis-python.jpg", verifyUrl: "https://coursera.org/verify/CW7LEWV3FQ9L" },
+  ],
+};
+
+export const otherCertificates = [
   {
-    issuer: "IBM · COURSERA · IN PROGRESS",
-    title: "Data Science Professional Certificate",
-    border: "border-mint",
-    ink: "text-mint-ink",
-    progress: { done: 7, total: 12 },
-    rotate: -2,
-  },
-  {
-    issuer: "CISCO NETWORKING ACADEMY · MAR 2026",
     title: "Data Analytics Essentials",
+    issuer: "CISCO NETWORKING ACADEMY",
+    date: "Mar 2026",
+    skills: "Excel · SQL · Tableau",
+    image: "/certs/cisco-data-analytics-essentials.jpg",
+    verifyUrl: "https://www.credly.com/badges/35bf2558-7567-4ffd-9381-1f1a8e47c55c",
+    verifyLabel: "Verify on Credly",
     border: "border-sky",
     ink: "text-sky-ink",
     rotate: 1.5,
   },
   {
-    issuer: "META · COURSERA · JUL 2025",
     title: "Version Control",
+    issuer: "META · COURSERA",
+    date: "Jul 2025",
+    skills: "Git · GitHub · command line",
+    image: "/certs/meta-version-control.jpg",
+    verifyUrl: "https://coursera.org/verify/LO9PN4V5S992",
+    verifyLabel: "Verify on Coursera",
     border: "border-[#e9a93a]",
     ink: "text-honey-ink",
     rotate: -1,

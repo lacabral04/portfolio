@@ -18,6 +18,8 @@ export default function App() {
       >
         Skip to content
       </a>
+      {/* overflow-x-clip: stickers start 25% bigger before they "slap on"; never let that cause sideways scrolling */}
+      <div className="overflow-x-clip">
       <div className="mx-auto max-w-[1180px] px-[clamp(16px,4vw,48px)]">
         <Header />
         <main id="main">
@@ -31,6 +33,7 @@ export default function App() {
         <footer className="pb-9 pt-5 text-center text-sm text-muted">
           Designed and built by {profile.name} · Cavite, Philippines · 2026
         </footer>
+      </div>
       </div>
     </MotionConfig>
   );
