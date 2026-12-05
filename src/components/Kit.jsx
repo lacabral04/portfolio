@@ -1,22 +1,15 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
-/**
- * A sticker that "slaps" onto the page the first time it scrolls into view,
- * then settles at its tilt. With `lift`, it straightens and rises on hover.
- * Visitors who ask for reduced motion just see it in place.
- */
-export function Sticker({ as = "div", rotate = 0, delay = 0, lift = false, className = "", style, children, ...rest }) {
-  const reduce = useReducedMotion();
+/** Gentle fade-up the first time content scrolls into view (off for reduced motion via MotionConfig). */
+export function Reveal({ as = "div", delay = 0, className = "", children, ...rest }) {
   const Tag = motion[as];
   return (
     <Tag
       className={className}
-      style={style}
-      initial={reduce ? false : { opacity: 0, scale: 1.25, rotate: rotate - 12 }}
-      whileInView={{ opacity: 1, scale: 1, rotate }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ type: "spring", stiffness: 360, damping: 17, delay }}
-      whileHover={lift && !reduce ? { rotate: 0, y: -4, scale: 1.03 } : undefined}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.4, ease: "easeOut", delay }}
       {...rest}
     >
       {children}
@@ -24,22 +17,13 @@ export function Sticker({ as = "div", rotate = 0, delay = 0, lift = false, class
   );
 }
 
-export function Tape({ color = "#FFC845", className = "", style }) {
-  return <span aria-hidden="true" className={`tape ${className}`} style={{ backgroundColor: color, ...style }} />;
-}
-
-/** The washi-tape label and big heading used at the top of each section. */
-export function SectionHeading({ label, labelColor, labelTilt = -2, title, children }) {
+/** Small uppercase label + section heading, with optional content on the right. */
+export function SectionHeading({ eyebrow, title, children }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <div>
-        <span
-          className="inline-block px-4 py-1 font-display text-[15px] font-semibold text-on-sticker"
-          style={{ background: labelColor, transform: `rotate(${labelTilt}deg)` }}
-        >
-          {label}
-        </span>
-        <h2 className="mt-3.5 font-display text-[clamp(32px,4vw,48px)] font-bold leading-[1.1] text-ink">{title}</h2>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="m-0 text-[clamp(24px,3vw,30px)] font-bold leading-tight tracking-tight text-ink">{title}</h2>
       </div>
       {children}
     </div>

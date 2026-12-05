@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { profile } from "../data/content";
-import { Briefcase, Check, Code, Copy, Download, Mail, Sun } from "../components/Icons";
-import { Sticker, Tape } from "../components/Kit";
+import { Reveal } from "../components/Kit";
 
 // Older/stricter browsers: copy through a hidden text box instead.
 function legacyCopy(text) {
@@ -36,7 +35,6 @@ export default function Contact() {
       ok = legacyCopy(profile.email);
     }
     if (!ok) {
-      // Last resort: open the visitor's email app instead.
       window.location.href = `mailto:${profile.email}`;
       return;
     }
@@ -45,54 +43,33 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="pb-16 pt-6">
-      <Sticker
-        rotate={-0.8}
-        className="relative mx-auto flex max-w-[880px] flex-wrap gap-8 rounded-[10px] bg-card p-[clamp(24px,5vw,48px)] shadow-[0_2px_0_rgb(31_58_95/0.06),0_30px_50px_-28px_rgb(31_58_95/0.5)]"
-      >
-        <Tape color="#FFC845" style={{ top: -13, left: "50%", marginLeft: -52, transform: "rotate(2deg)" }} />
-        <div className="min-w-0 flex-[1_1_320px] pr-2">
-          <h2 className="mb-3 mt-0 font-display text-[clamp(30px,3.6vw,42px)] font-bold leading-[1.1] text-ink">Let's work together</h2>
-          <p className="m-0 font-hand text-[28px] leading-[1.2] text-ink">
-            I'm looking for an OJT in data, software, or cloud. Send me a message!
+    <section id="contact" className="pb-14">
+      <Reveal className="card flex flex-wrap items-center justify-between gap-6 p-6 sm:p-9">
+        <div className="min-w-0 flex-[1_1_320px]">
+          <h2 className="mb-1.5 mt-0 text-[clamp(24px,3vw,30px)] font-bold tracking-tight text-ink">Let's talk</h2>
+          <p className="m-0">
+            Open to an OJT in data analytics or software engineering. Email me at{" "}
+            <a href={`mailto:${profile.email}`} className="font-semibold">
+              {profile.email}
+            </a>
+            .
           </p>
         </div>
-
-        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 border-l-0 border-dashed border-line text-base sm:border-l-2 sm:pl-7">
-          <a href={`mailto:${profile.email}`} className="flex min-h-11 items-center gap-2.5 font-bold">
-            <Mail />
-            {profile.email}
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2.5 font-bold">
-            <Briefcase />
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <button type="button" onClick={copyEmail} className="btn btn-primary">
+            {copied ? "Copied!" : "Copy email"}
+          </button>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-secondary">
             LinkedIn
           </a>
-          <a href={profile.github} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2.5 font-bold">
-            <Code />
-            {profile.githubLabel}
+          <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+            GitHub
           </a>
-          <div className="mt-1.5 flex flex-wrap gap-3">
-            <button type="button" onClick={copyEmail} className="btn btn-ink">
-              {copied ? <Check /> : <Copy />}
-              {copied ? "Copied!" : "Copy email"}
-            </button>
-            <a href={profile.resume} download className="btn btn-paper">
-              <Download />
-              Download resume
-            </a>
-          </div>
-          <p aria-live="polite" className="sr-only">
-            {copied ? "Email address copied to clipboard" : ""}
-          </p>
         </div>
-
-        <div
-          aria-hidden="true"
-          className="absolute right-[18px] top-[18px] hidden h-[84px] w-[70px] rotate-[8deg] items-center justify-center border-[3px] border-dotted border-stamp bg-note text-on-sticker sm:flex"
-        >
-          <Sun />
-        </div>
-      </Sticker>
+        <p aria-live="polite" className="sr-only">
+          {copied ? "Email address copied to clipboard" : ""}
+        </p>
+      </Reveal>
     </section>
   );
 }

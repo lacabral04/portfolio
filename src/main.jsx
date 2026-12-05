@@ -1,13 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-// Self-hosted fonts: no requests to Google, faster first paint.
-import "@fontsource/fredoka/500.css";
-import "@fontsource/fredoka/600.css";
-import "@fontsource/fredoka/700.css";
+// Self-hosted font: no requests to Google, faster first paint.
 import "@fontsource-variable/dm-sans";
-import "@fontsource/caveat/500.css";
-import "@fontsource/caveat/700.css";
 
 import "./index.css";
 import App from "./App.jsx";

@@ -1,6 +1,7 @@
 # Lawrence Anthony Cabral · Portfolio
 
-Sticker-scrapbook portfolio built with **React + Vite + Tailwind CSS**, animated with **Motion**.
+Clean, scan-friendly portfolio built with **React + Vite + Tailwind CSS**, with subtle **Motion** fade-ins
+and a light/dark toggle.
 
 ## Run it
 
@@ -12,22 +13,22 @@ npm run build    # production build into dist/
 
 ## Edit the content
 
-All text (projects, lessons, skills, certificates, links) lives in **`src/data/content.js`**.
-Change it there; the layout updates automatically.
+All text (projects, certificates, experience, skills, links) lives in **`src/data/content.js`**.
+To add a certificate: put its image in `public/certs/` and add one line to `certificates`.
 
 | What | Where |
 |---|---|
-| Colors, fonts, sticker/tape/button styles | `src/index.css` (the `@theme` block is the color palette) |
-| Page sections | `src/sections/` (Header, Hero, Nex, Learning, Skills, Certificates, Contact) |
-| Reusable pieces | `src/components/` (`Sticker`, `Tape`, `SectionHeading`, `DemoVideo`, icons) |
-| Photo, videos, screenshots, resume PDF | `public/` |
+| Colors (light and dark), buttons, cards, tags | `src/index.css` |
+| Page sections | `src/sections/` (Header, Hero, Projects, Certificates, About, Skills, Contact) |
+| Reusable pieces | `src/components/` (`Reveal`, `SectionHeading`, `DemoVideo`, `ThemeToggle`, icons) |
+| Photo, videos, certificate images, resume PDF | `public/` |
 | Link-preview image (LinkedIn, Messenger) | `public/og-image.jpg` |
 
 ## Motion and accessibility
 
-- Stickers "slap on" when they scroll into view and lift on hover.
-- Demo videos only play while on screen.
-- Visitors with **reduce motion** turned on see everything still, and the videos get play buttons instead of autoplaying.
+- Sections fade in gently once; visitors with **reduce motion** on see them without animation.
+- Demo videos play only while on screen; with reduce motion they show play buttons instead.
+- The theme follows the device setting until the visitor picks one with the toggle.
 
 ## Deploy (Vercel)
 

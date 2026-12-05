@@ -83,14 +83,14 @@ export const Bus = (p) => (
 
 export const Sun = (p) => (
   <svg width="38" height="38" viewBox="0 0 24 24" {...base} strokeWidth={2} {...p}>
-    <circle cx="12" cy="12" r="4.5" fill="#FFC845" />
+    <circle cx="12" cy="12" r="4.5" />
     <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
   </svg>
 );
 
 export const Moon = (p) => (
   <svg width="22" height="22" viewBox="0 0 24 24" {...base} {...p}>
-    <path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="#BFE0FF" />
+    <path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" />
   </svg>
 );
 

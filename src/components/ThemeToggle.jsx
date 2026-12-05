@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "./Icons";
 
 const STORAGE_KEY = "theme";
-const THEME_COLORS = { light: "#FBF6EC", dark: "#14213A" };
+const THEME_COLORS = { light: "#FFFFFF", dark: "#152033" };
 
 function readStored() {
   try {
@@ -56,9 +56,9 @@ export default function ThemeToggle() {
       aria-pressed={dark}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="stk inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sticker-paper text-on-sticker transition-transform duration-200 hover:-rotate-12 hover:scale-105"
+      className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-line bg-card text-accent transition-colors hover:border-accent"
     >
-      {dark ? <Sun width="26" height="26" /> : <Moon />}
+      {dark ? <Sun width="20" height="20" /> : <Moon width="18" height="18" />}
     </button>
   );
 }

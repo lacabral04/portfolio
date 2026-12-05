@@ -1,69 +1,49 @@
-import { profile } from "../data/content";
-import { DoodleArrow, Download, Star } from "../components/Icons";
-import { Sticker, Tape } from "../components/Kit";
+import { certificates, ibmProgram, profile } from "../data/content";
+import { Reveal } from "../components/Kit";
 
 export default function Hero() {
+  const facts = [
+    ["NEX", "Lead developer, live bus tracking"],
+    [String(certificates.length), "Verified certificates"],
+    [`${ibmProgram.progress.done} / ${ibmProgram.progress.total}`, "IBM Data Science courses"],
+    ["Jul 2027", "Expected graduation"],
+  ];
+
   return (
-    <section id="top" className="flex flex-wrap items-center gap-12 pb-24 pt-9">
-      <div className="min-w-0 flex-[1_1_480px]">
-        <p className="m-0 origin-left -rotate-2 font-hand text-[34px] font-bold text-stamp">hi! I'm</p>
-        <h1 className="mb-5 mt-0.5 font-display text-[clamp(44px,6.2vw,80px)] font-bold leading-[1.02] tracking-tight text-ink">
-          {profile.name}
-        </h1>
-        <p className="mb-7 max-w-[32em] text-[19px] leading-relaxed">{profile.intro}</p>
-        <div className="chips mb-8">
-          {profile.roles.map((r) => (
-            <span key={r.label} className={`chip ${r.color}`}>
-              {r.label}
-            </span>
-          ))}
+    <section id="top" className="pb-16 pt-10 sm:pt-16">
+      <div className="flex flex-col-reverse gap-8 md:flex-row md:items-center md:gap-12">
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow">{profile.eyebrow}</p>
+          <h1 className="mb-3 mt-0 text-[clamp(32px,5vw,48px)] font-bold leading-[1.1] tracking-tight text-ink">{profile.name}</h1>
+          <p className="mb-2 mt-0 text-lg font-semibold text-accent sm:text-xl">{profile.title}</p>
+          <p className="mb-7 mt-0 max-w-[34em] text-[17px]">{profile.intro}</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="#projects" className="btn btn-primary">
+              View projects
+            </a>
+            <a href={profile.resume} download className="btn btn-secondary">
+              Download resume
+            </a>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3.5">
-          <a href="#work" className="btn btn-ink">
-            See my work
-          </a>
-          <a href={profile.resume} download className="btn btn-paper">
-            <Download />
-            Download resume
-          </a>
-        </div>
+        <img
+          src={profile.photo}
+          alt={profile.photoAlt}
+          width="300"
+          height="300"
+          fetchPriority="high"
+          className="size-28 flex-none rounded-2xl border border-line object-cover md:size-[300px]"
+        />
       </div>
 
-      <div className="relative flex min-w-0 flex-[1_1_380px] justify-center pb-[70px] pt-8">
-        <Sticker rotate={4} delay={0.1} className="relative aspect-square w-[clamp(240px,30vw,340px)]">
-          <img
-            src={profile.photo}
-            alt={profile.photoAlt}
-            width="340"
-            height="340"
-            fetchPriority="high"
-            className="block size-full rounded-full border-[10px] border-white object-cover shadow-[0_2px_0_rgb(31_58_95/0.1),0_22px_34px_-14px_rgb(31_58_95/0.5)]"
-            style={{ objectPosition: "50% 30%" }}
-          />
-          <Tape color="#FF9E8F" style={{ top: 2, left: -18, transform: "rotate(-32deg)" }} />
-          <Tape color="#9FD3FF" style={{ bottom: 18, right: -26, transform: "rotate(-28deg)" }} />
-        </Sticker>
-
-        <div aria-hidden="true" className="absolute right-0 top-0 hidden flex-col items-end text-ink sm:flex">
-          <span className="rotate-6 font-hand text-[28px] font-bold">that's me!</span>
-          <DoodleArrow />
-        </div>
-
-        <Sticker rotate={-5} delay={0.35} className="stk absolute bottom-1.5 left-0 w-[196px] rounded bg-note px-[18px] py-4">
-          <p className="m-0 font-hand text-2xl font-bold leading-[1.1] text-on-sticker">{profile.status}</p>
-          <p className="mb-0 mt-1.5 text-[13px] text-on-sticker">{profile.graduation}</p>
-        </Sticker>
-
-        <Sticker
-          rotate={12}
-          delay={0.5}
-          lift
-          aria-hidden="true"
-          className="stk absolute bottom-[26px] right-[18px] flex size-16 items-center justify-center rounded-full bg-mint-soft"
-        >
-          <Star size={34} />
-        </Sticker>
-      </div>
+      <Reveal className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {facts.map(([value, label]) => (
+          <div key={label} className="card px-4 py-3.5 sm:px-5 sm:py-4">
+            <p className="m-0 text-xl font-bold text-accent sm:text-2xl">{value}</p>
+            <p className="m-0 text-[13px] text-muted sm:text-sm">{label}</p>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
 }
